@@ -15,8 +15,14 @@ Breakout (AliExpress „SX1280 SPI module"; Typ suchen, bevor bestellt wird).
 |---|---------|-------|----:|------:|
 | 1 | **EBYTE E280-2G4T12S** (SX1280, UART, RSSI-Modus) | v0-Sweep-Scanner + Testsender-Paar | 2 | 24 |
 | 2 | 2,4-GHz-Antenne IPEX/U.FL (falls Modulvariante ohne PCB-Funkantenne) | dito | 2 | 6 |
-| 3 | USB-Seriell-Adapter 3,3 V (FT232/CP2102) | solo testen ohne ESP32 | 1 | 8 |
+| 3 | ~~USB-Seriell-Adapter 3,3 V (FT232/CP2102)~~ **vorhanden** | solo testen ohne ESP32 | 1 | 0 |
 | 4 | Dupont-Kabel Buchstecker, 10 cm | Ansteuerung M0/M1/M2 + UART | 10 | — |
+
+**Erledigt 2026-11-12:** Eigener USB-TTL-Adapter (CH340G, Quarz 12 MHz) verifiziert:
+TXD in Ruhe gemessen ~3,0 V → 3,3-V-Logik, direkt an E280 nutzbar.
+Mac erkennt ihn ohne Zusatztreiber als `/dev/cu.usbserial-1120`.
+Verkabelung: 5V→E280 VCC (volle Leistung; 3V3 geht für Sweeps, weniger Power),
+GND→GND, TXD→RX und RXD→TX kreuzweise; VCC-Pin des Adapters frei lassen.
 
 Hinweis: Amazon-Artikel B09CPDVJKP liefert laut Hermann an seine Adresse
 (der „cannot be dispatched"-Hinweis auf der Seite betraf nur die dort gerade
@@ -35,4 +41,4 @@ eingestellte Versandadresse – im Warenkorb gegenprüfen).
 - Zielobjekte: ELRS-Kleinstdrohnen, Chupito vorhanden
 - Empfänger-PC/Broker/ntfy: läuft alles auf dem VPS
 
-## Gesamtsumme Phase 1: ca. 28 € (Phase 1b zusätzlich ca. 16 €)
+## Gesamtsumme Phase 1: ca. 20 € (Adapter vorhanden; Phase 1b zusätzlich ca. 16 €)
