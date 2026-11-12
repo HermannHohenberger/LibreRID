@@ -1,4 +1,6 @@
-# Bestellliste – RF-Frontend (Stand 2026-11-10)
+# Bestellliste – RF-Frontend (Stand 2026-11-12)
+
+**Status 2026-11-12: bestellt, Lieferzeit ca. 3 Wochen (Ankunft ca. Anfang Dezember).**
 
 Bequem beim Händler deiner Wahl; Preise Richtwerte ab China-Versand,
 Alternative: deutsche Funkmodule-Händler (Voigted/ByteRenderer-Umfeld, Amazon)
