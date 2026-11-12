@@ -4,13 +4,40 @@
 **Bereich:** Privat (Entwicklung)
 **Fokus (jetzt):** Gesamtstrecke LIVE: RX s3-01 empfängt Chupito per Bluetooth-RID, sendet über WLAN/MQTT zum VPS-Broker, ntfy-Brücke pusst auf Hermanns iPhone (rid-ntfy.hoferland.eu). Reparatur 2026-11-11 dokumentiert in docs/FELDBETRIEB-VPS.md, Abschnitt 7. Nächste Schritte: Feldtest am Modellflugplatz, dann RF-Frontend v0 (SX1280, siehe BESTELLUNG.md).
 **Blockade:** -
-**Zuletzt angefasst:** 2026-11-12 – ntfy-Kette repariert & dokumentiert (Cursor), Aufräumen: Secrets-Backup entfernt, Doku aktualisiert
+**Zuletzt angefasst:** 2026-11-12 – Hometest bestanden: Chupito→RX→WLAN→VPS→ntfy live; Mavic ohne RID bewusst nicht erkannt (Grenze s. u.); E280 bestellt
 
 ## Wozu existiert das?
 
 Passiver Remote-ID-Empfänger als Keimzelle des Groundstack: erst eigene Chupito
 (LibreRID-TX) sehen und Überflüge des eigenen Grundstücks protokollieren
 („Liegenschaftswache"), später Mesh und mehr Erkennungsstufen.
+
+## Erkennungsstufen & Grenzen (Stand 2026-11-12)
+
+Der v0-RX ist ein reiner **Bluetooth-RID-Sniffer**. Was er hört und was nicht,
+wurde am 2026-11-12 zuhause verifiziert (Chupito ✅, DJI Mavic ohne RID ❌ —
+erwartetes Verhalten, kein Bug):
+
+| Signal | v0 (BLE-RID) | v0 + E280 (RSSI-Sweep) |
+|--------|:---:|:---:|
+| Chupito / LibreRID (BLE-RID) | ✅ erkannt + ID | ✅ als Energie |
+| ELRS-Drohne (RC-Signal, kein RID) | ❌ | ✅ als Energie, ohne ID |
+| DJI Mavic ohne RID | ❌ | ✅ als Energie, ohne ID |
+| DJI mit EU-RID per BLE (z. B. Mini-Serie) | ✅ | — |
+| DJI-RID per WiFi-Aware (Mavic-Serie) | ❌ (anderer Funkpfad) | ⚠️ allenfalls als Energie |
+
+Drei Gründe, warum eine Mavic unsichtbar bleiben kann:
+1. **RID ausgeschaltet** (DJI Fly App) oder keine Registrierungsnummer hinterlegt →
+   es wird gar nichts gesendet.
+2. **WiFi-Aware statt Bluetooth**: Die großen Mavics senden EU-RID meist als
+   WiFi-Broadcasts — für einen BLE-RX prinzipiell nicht hörbar.
+3. **Sendebedingungen**: je nach Modell/Firmware sendet RID oft erst ab Flug
+   bzw. Motorstart, nicht schon beim Einschalten am Boden.
+
+Festhalten: Der RSSI-Sweep mit E280 (RF-Frontend v0, Bestellung läuft) ist die
+Stufe, die auch **nicht-kooperative Signale ohne RID** zumindest als Funkenergie
+meldet — Lücken wie die stumme Mavic schließt also die nächste Ausbaustufe,
+nicht ein Fehler in der jetzigen Erkennungslogik.
 
 ## Wo ist was?
 
