@@ -2,9 +2,9 @@
 
 **Status:** EXPERIMENT
 **Bereich:** Privat (Entwicklung)
-**Fokus (jetzt):** v0 auf Brett geflasht & live: Dual-PHY-Scan läuft (cfg_mask 0x03), JSON-Pipeline seriell bewiesen. Nächste Schritte: config.h befüllen (WLAN/MQTT) → MQTT-Strecke HomeLab → Feldtest mit Chupito-TX am Modellflugplatz.
+**Fokus (jetzt):** Gesamtstrecke LIVE: RX s3-01 empfängt Chupito per Bluetooth-RID, sendet über WLAN/MQTT zum VPS-Broker, ntfy-Brücke pusst auf Hermanns iPhone (rid-ntfy.hoferland.eu). Reparatur 2026-11-11 dokumentiert in docs/FELDBETRIEB-VPS.md, Abschnitt 7. Nächste Schritte: Feldtest am Modellflugplatz, dann RF-Frontend v0 (SX1280, siehe BESTELLUNG.md).
 **Blockade:** -
-**Zuletzt angefasst:** 2026-11-08 – E1 entschieden (S3 vorhanden), Meshtastic-Datenpfad konkretisiert
+**Zuletzt angefasst:** 2026-11-12 – ntfy-Kette repariert & dokumentiert (Cursor), Aufräumen: Secrets-Backup entfernt, Doku aktualisiert
 
 ## Wozu existiert das?
 

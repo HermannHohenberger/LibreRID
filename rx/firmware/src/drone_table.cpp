@@ -29,7 +29,9 @@ bool table_update(const RidFix &fix) {
         if (e.used && strcmp(e.last.mac, fix.mac) == 0) { was_used = true; break; }
 
     DroneEntry &e = *find_or_make(fix.mac, now);
-    bool keep_pub = e.last_pub_ms;
+    // Zeitstempel behalten. Ein bool würde ihn auf 0/1 kürzen und damit
+    // jedes Folgepaket sofort wieder als fällig gelten lassen.
+    uint32_t keep_pub = e.last_pub_ms;
     bool keep_ann = e.id_announced;
     e.last = fix;
     e.last_ms = now;
@@ -38,9 +40,14 @@ bool table_update(const RidFix &fix) {
     return !was_used;
 }
 
-void table_expire(uint32_t now_ms) {
-    for (auto &e : s_table)
-        if (e.used && now_ms - e.last_ms > TABLE_EXPIRY_MS) e.used = false;
+int table_expire(uint32_t now_ms, DroneEntry *out, int out_cap) {
+    int n = 0;
+    for (auto &e : s_table) {
+        if (!e.used || now_ms - e.last_ms <= TABLE_EXPIRY_MS) continue;
+        if (out && n < out_cap) out[n++] = e;
+        e.used = false;
+    }
+    return n;
 }
 
 const DroneEntry *table_get(int index) {

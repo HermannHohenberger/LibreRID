@@ -204,8 +204,9 @@ static void publish_seen(const DroneEntry &e) {
     char buf[320];
     snprintf(buf, sizeof(buf),
              "{\"t\":\"seen\",\"rx\":\"%s\",\"id\":\"%s\",\"mac\":\"%s\","
-             "\"otype\":%u,\"ms\":%lu}",
-             RX_NAME, e.last.id, e.last.mac, e.last.id_type,
+             "\"otype\":%u,\"rssi\":%d,\"phys\":[%u,%u],\"ms\":%lu}",
+             RX_NAME, e.last.id, e.last.mac, e.last.id_type, e.last.rssi,
+             e.last.phy_primary, e.last.phy_secondary,
              (unsigned long)e.first_ms);
     emit(buf);
 }
@@ -224,6 +225,14 @@ static void publish_fix(const DroneEntry &e) {
              e.last.has_operator ? e.last.operator_id : "",
              e.last.has_operator ? "\"" : "",
              (unsigned long)e.last_ms);
+    emit(buf);
+}
+
+static void publish_gone(const DroneEntry &e) {
+    char buf[240];
+    snprintf(buf, sizeof(buf),
+             "{\"t\":\"gone\",\"rx\":\"%s\",\"id\":\"%s\",\"mac\":\"%s\",\"ms\":%lu}",
+             RX_NAME, e.last.id, e.last.mac, (unsigned long)e.last_ms);
     emit(buf);
 }
 
@@ -291,7 +300,9 @@ void loop() {
 
     if (now - last_expire > 1000) {
         last_expire = now;
-        table_expire(now);
+        DroneEntry gone[TABLE_SIZE];
+        int n_gone = table_expire(now, gone, TABLE_SIZE);
+        for (int i = 0; i < n_gone; i++) publish_gone(gone[i]);
     }
     if (now - last_hb > HEARTBEAT_INTERVAL_MS) {
         last_hb = now;

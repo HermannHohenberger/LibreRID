@@ -14,6 +14,7 @@ struct DroneEntry {
 void table_init();
 // Liefert true, wenn die Drohne neu in der Tabelle ist.
 bool table_update(const RidFix &fix);
-void table_expire(uint32_t now_ms);
+// Entfernt abgelaufene Einträge und kopiert sie nach out (für t=gone).
+int table_expire(uint32_t now_ms, DroneEntry *out, int out_cap);
 const DroneEntry *table_get(int index);
 int table_count();

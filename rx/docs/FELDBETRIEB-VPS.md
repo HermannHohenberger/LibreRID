@@ -93,10 +93,12 @@ cd /opt/librerid && docker compose up -d librerid-mosquitto
 docker logs librerid-mosquitto --tail 20
 ```
 
-## 3. ntfy-Brücke (Push aufs Handy bei jeder Drohne)
+## 3. ntfy-Brücke (Skizze, nicht mehr der Betrieb)
 
-`/opt/librerid/bridge/ntfy_bridge.py` siehe `rx/tools/vps_ntfy_bridge.py`
-in diesem Repo. Compose-Service:
+Der laufende Dienst ist die Python-Brücke aus Abschnitt 6 und 7
+(`rx/tools/vps_ntfy_bridge.py` im Repo,
+`/opt/librerid/bridge/vps_ntfy_bridge.py` auf dem VPS), nicht die Curl-Schleife unten.
+Compose-Service, historisch:
 
 ```yaml
   librerid-bridge:
@@ -164,3 +166,72 @@ Lehren aus der 401-Saga (für künftige Debugging-Runden):
 3. Vor jeder Konfig-Arbeit prüfen, WO die Domain wirklich landet
    (`dig +short <domain>` + `curl -sI` Server-Header) – rid-ntfy zeigte wegen
    IONOS-SSL-Zwang wochenlang aufs Blog-Hosting, nicht auf den VPS.
+
+## 7. Reparatur 2026-11-11, Nachmittag
+
+Symptom zuerst: „Drohne gesichtet“ kam an, Position und Verschwinden nicht
+brauchbar. Danach kurz gar keine Meldung in der App. Abends bestätigt: Push
+kommt auf dem iPhone an.
+
+### Firmware (geflasht auf `s3-01`)
+
+- `seen` trägt `rssi` und `phys`. Die Brücke las `rssi` und zeigte sonst immer `?`.
+- `gone` geht raus, wenn `table_expire` den Eintrag nach 60 s ohne Funkfund löscht.
+- `last_pub_ms` bleibt ein `uint32_t`. Als `bool` gespeichert wurde er auf 0 oder 1
+  gekürzt, jedes Folgepaket galt als fällig, und MQTT schickte einen `fix` pro
+  Funkpaket statt höchstens einen pro Sekunde.
+
+Protokolltabelle: `firmware/README.md`.
+
+### Brücke
+
+Skript `rx/tools/vps_ntfy_bridge.py`, auf dem VPS
+`/opt/librerid/bridge/vps_ntfy_bridge.py`. Nach einer Änderung Image neu bauen
+und den Container neu erzeugen:
+
+```bash
+cd /opt/librerid
+docker compose build librerid-bridge
+docker compose up -d --force-recreate librerid-bridge
+```
+
+| MQTT `t` | Push |
+|----------|------|
+| `seen` | sofort: ID, MAC, RSSI, Phy, Empfänger |
+| `fix` | erste gültige Position sofort, danach höchstens alle 15 s oder ab 80 m Versatz, frühestens alle 5 s. Text: Koordinate, Höhe, Geschwindigkeit, Kurs, Status, Pilot, OSM-Link. Antippen öffnet die Karte. |
+| `gone` | ID, MAC, Empfänger |
+| `hb` | kein Push |
+
+Beide Koordinaten 0 heißen bei OpenDroneID „unbekannt“ und werden nicht gepusht.
+Ein einzelner Wert 0 (Nullmeridian oder Äquator) bleibt gültig.
+Takt über `FIX_PUSH_S`, `FIX_MOVE_M`, `FIX_MIN_S` in der Umgebung.
+
+Publish ist `POST` mit `Content-Type: application/json` an die **Wurzel**
+`NTFY_URL/`. Das Topic steht im JSON-Feld `topic`. Ein POST auf `/<topic>`
+speichert den Body wortwörtlich: Titel, Priorität und `click` gehen verloren,
+die App zeigt JSON-Text. Über den JSON-Body bleiben Umlaute UTF-8.
+Das Log nennt den Titel, nicht das Topic.
+
+### iOS
+
+`subscribers=0` im ntfy-Statistik-Log ist hier normal. Die App `ntfy` auf iOS
+hält keinen Websocket. Sie pollt, wenn sie offen ist, oder wenn ein Push sie weckt.
+
+In `/opt/rid-ntfy/server.yml`:
+
+```yaml
+upstream-base-url: "https://ntfy.sh"
+```
+
+Damit schickt rid-ntfy bei jeder Meldung einen `poll_request` an ntfy.sh
+(nur Nachrichten-ID und SHA256 der Topic-URL). Der Meldungstext bleibt auf
+rid-ntfy. Ohne die Zeile kommen Banner auf dem iPhone erst nach Minuten bis
+Stunden. Nach Änderung der Datei: `docker restart rid-ntfy`.
+
+Abo in der App: Server `rid-ntfy.hoferland.eu`, Topic = `NTFY_TOPIC` aus
+`/opt/librerid/bridge/bridge.env`. Nicht das Abo auf ntfy.sh und nicht
+`librerid-feld`.
+
+Letzter Abruf des Telefons steht im NPM-Access-Log von Proxy-Host
+`rid-ntfy.hoferland.eu`, User-Agent `ntfy/… (iOS …)`. Fehlt dort ein frischer
+`GET /<topic>/json?poll=1` nach einem Push, hat das Telefon nicht nachgeladen.

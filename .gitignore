@@ -7,3 +7,6 @@
 *.map
 compile_commands.json
 rx/firmware/src/config.h
+rx/firmware/src/config.h.bak
+*.bak
+__pycache__/

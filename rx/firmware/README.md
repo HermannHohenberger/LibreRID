@@ -28,13 +28,20 @@ MQTT-Broker. Passwort-Klartext nur lokal lassen – nicht committen!
 
 | t      | Bedeutung                                             |
 |--------|-------------------------------------------------------|
-| `seen` | neue Drohne (Basic ID)                                 |
+| `seen` | neue Drohne (Basic ID), inkl. `rssi` und `phys`       |
 | `fix`  | Lagefix, je Drohne max. 1/s (lat/lon/alt/rssi/phy)     |
+| `gone` | 60 s kein Funkfund mehr (Eintrag aus der Tabelle)     |
 | `hb`   | Heartbeat alle 30 s (Tabelle, Zähler, Status)          |
 
 MQTT-Thema: `librerid/<RX_NAME>`. Dieselben Zeilen laufen seriell mit –
-damit ist die Kette auch ohne Netz beweisbar. `phys` zeigt die HCI-Phy-Rohwerte:
-hier sehen wir erstmals, wer auf Coded PHY (Long Range) sendet.
+damit ist die Kette auch ohne Netz beweisbar. `phys` zeigt die HCI-Phy-Rohwerte
+(1 = 1M, 2 = 2M, 3 = Coded): hier sieht man, wer auf Long Range sendet.
+
+`seen` und `fix` tragen `rssi` und `phys`. `fix` höchstens einmal pro Sekunde
+und Drohne; der Zeitstempel `last_pub_ms` muss ein `uint32_t` bleiben.
+`gone` folgt 60 s nach dem letzten Funkfund. `hb` bleibt auf MQTT.
+Was davon als Push aufs Handy geht, steht in `docs/FELDBETRIEB-VPS.md`
+Abschnitt 7. Die Brücke drosselt Positionen zusätzlich (15 s oder 80 m).
 
 ## Selbsttests
 
