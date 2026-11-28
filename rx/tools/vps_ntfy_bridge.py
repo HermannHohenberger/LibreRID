@@ -214,9 +214,12 @@ def format_rf(d: dict) -> str:
     peak = d.get("rssi")
     parts = []
     if d.get("ev") == "start":
-        parts.append("2,4-GHz-Fernsteuer-Signale erkannt (FHSS-Muster).")
+        # Ehrlich: v0 misst nur Energieereignisse auf einem Kanal,
+        # kein Nachweis von Frequenzhopping.
+        parts.append("Wiederholt 2,4-GHz-Energie ueber Grundrauschen"
+                     " – moeglicher RC-Link.")
         if peak is not None:
-            parts.append(f"Stärkster Messwert: {peak} dBm")
+            parts.append(f"Staerkster Messwert: {peak} dBm")
     else:  # end
         hits = d.get("hits")
         dur = d.get("up_ms")
@@ -229,7 +232,7 @@ def format_rf(d: dict) -> str:
         if peak is not None:
             parts.append(f"Peak {peak} dBm")
     if d.get("rx"):
-        parts.append(f"Empfänger {d.get('rx')}")
+        parts.append(f"Empfaenger {d.get('rx')}")
     return _lines(*parts)
 
 
@@ -245,10 +248,13 @@ def on_message(_c, _u, msg):
     if kind == "seen":
         push("Drohne gesichtet", format_seen(d), priority=4, tags=["small_airplane"])
     elif kind == "rf":
-        # Nur das start-Event pushen (end ist Nachzieh-Arbeit, kein Alarm).
         if d.get("ev") == "start":
             push("RC-Funkstrecke erkannt", format_rf(d), priority=4,
                  tags=["small_airplane", "radio"])
+        elif d.get("ev") == "end":
+            # Leise Info, damit die Strecke nicht "offen" stehen bleibt.
+            push("RC-Funkstrecke: keine Aktivitaet mehr", format_rf(d),
+                 priority=2, tags=["radio"])
     elif kind == "fix":
         pos = coords(d)
         if pos is None:
