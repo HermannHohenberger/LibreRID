@@ -217,7 +217,7 @@ def format_rf(d: dict) -> str:
         # Ehrlich: v0 misst nur Energieereignisse auf einem Kanal,
         # kein Nachweis von Frequenzhopping.
         parts.append("Wiederholt 2,4-GHz-Energie ueber Grundrauschen"
-                     " – moeglicher RC-Link.")
+                     " – moeglicherweise Drohnen-Funkstrecke.")
         if peak is not None:
             parts.append(f"Staerkster Messwert: {peak} dBm")
     else:  # end
@@ -249,11 +249,11 @@ def on_message(_c, _u, msg):
         push("Drohne gesichtet", format_seen(d), priority=4, tags=["small_airplane"])
     elif kind == "rf":
         if d.get("ev") == "start":
-            push("RC-Funkstrecke erkannt", format_rf(d), priority=4,
+            push("Funksignal 2,4 GHz erkannt", format_rf(d), priority=4,
                  tags=["small_airplane", "radio"])
         elif d.get("ev") == "end":
-            # Leise Info, damit die Strecke nicht "offen" stehen bleibt.
-            push("RC-Funkstrecke: keine Aktivitaet mehr", format_rf(d),
+            # Leise Info, damit die Meldung nicht "offen" stehen bleibt.
+            push("Funksignal 2,4 GHz: keine Aktivitaet mehr", format_rf(d),
                  priority=2, tags=["radio"])
     elif kind == "fix":
         pos = coords(d)
