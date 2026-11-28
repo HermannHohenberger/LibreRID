@@ -210,6 +210,29 @@ def format_gone(d: dict) -> str:
     )
 
 
+def format_rf(d: dict) -> str:
+    peak = d.get("rssi")
+    parts = []
+    if d.get("ev") == "start":
+        parts.append("2,4-GHz-Fernsteuer-Signale erkannt (FHSS-Muster).")
+        if peak is not None:
+            parts.append(f"Stärkster Messwert: {peak} dBm")
+    else:  # end
+        hits = d.get("hits")
+        dur = d.get("up_ms")
+        if hits is not None:
+            parts.append(f"{hits} Signaltreffer")
+        if dur is not None:
+            s = round(dur / 1000)
+            parts.append(f"dauer ca. {s // 60} min {s % 60} s" if s >= 60
+                         else f"dauer ca. {s} s")
+        if peak is not None:
+            parts.append(f"Peak {peak} dBm")
+    if d.get("rx"):
+        parts.append(f"Empfänger {d.get('rx')}")
+    return _lines(*parts)
+
+
 def on_message(_c, _u, msg):
     try:
         d = json.loads(msg.payload.decode())
@@ -221,6 +244,11 @@ def on_message(_c, _u, msg):
     key = drone_key(d)
     if kind == "seen":
         push("Drohne gesichtet", format_seen(d), priority=4, tags=["small_airplane"])
+    elif kind == "rf":
+        # Nur das start-Event pushen (end ist Nachzieh-Arbeit, kein Alarm).
+        if d.get("ev") == "start":
+            push("RC-Funkstrecke erkannt", format_rf(d), priority=4,
+                 tags=["small_airplane", "radio"])
     elif kind == "fix":
         pos = coords(d)
         if pos is None:

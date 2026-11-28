@@ -17,6 +17,9 @@
 #include "ca_isrg_root_x1.h"
 #include "rid_parser.h"
 #include "drone_table.h"
+#include "rf_monitor.h"
+
+extern void rf_diag();
 
 // ---- Funkstrecke -> Verarbeitungsschlange -------------------------------
 struct AdvReportLite {
@@ -237,14 +240,14 @@ static void publish_gone(const DroneEntry &e) {
 }
 
 static void publish_heartbeat() {
-    char buf[160];
+    char buf[224];
     snprintf(buf, sizeof(buf),
              "{\"t\":\"hb\",\"rx\":\"%s\",\"n\":%d,\"up\":%lu,"
-             "\"frames\":%lu,\"reports\":%lu,\"dropped\":%lu,\"wifi\":%d}",
+             "\"frames\":%lu,\"reports\":%lu,\"dropped\":%lu,\"wifi\":%d,\"rf_ev\":%lu}",
              RX_NAME, table_count(), (unsigned long)(millis() / 1000),
              (unsigned long)rid_parser_frame_count(),
              (unsigned long)s_reports, (unsigned long)s_dropped,
-             WiFi.status() == WL_CONNECTED);
+             WiFi.status() == WL_CONNECTED, (unsigned long)rf_event_count());
     emit(buf);
 }
 
@@ -257,6 +260,7 @@ void setup() {
 
     s_queue = xQueueCreate(16, sizeof(AdvReportLite));
     table_init();
+    rf_init(emit);
     start_dual_phy_scan();
     configTime(0, 0, "pool.ntp.org", "time.google.com");
 
@@ -272,6 +276,7 @@ void loop() {
     service_network();
     service_mqtt();
     rescan_if_due();
+    rf_update();
 
     // Funkfunde abarbeiten
     AdvReportLite item;
@@ -314,6 +319,7 @@ void loop() {
                       (unsigned long)s_reports, (unsigned long)s_dropped,
                       (unsigned long)rid_parser_frame_count(), table_count(),
                       (unsigned long)ESP.getFreeHeap());
+        rf_diag();
     }
     delay(2);
 }

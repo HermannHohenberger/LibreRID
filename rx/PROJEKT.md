@@ -2,9 +2,9 @@
 
 **Status:** EXPERIMENT
 **Bereich:** Privat (Entwicklung)
-**Fokus (jetzt):** Gesamtstrecke LIVE: RX s3-01 empfängt Chupito per Bluetooth-RID, sendet über WLAN/MQTT zum VPS-Broker, ntfy-Brücke pusst auf Hermanns iPhone (rid-ntfy.hoferland.eu). Reparatur 2026-11-11 dokumentiert in docs/FELDBETRIEB-VPS.md, Abschnitt 7. Nächste Schritte: Feldtest am Modellflugplatz, dann RF-Frontend v0 (SX1280, siehe BESTELLUNG.md).
+**Fokus (jetzt):** Gesamtstrecke LIVE: RX s3-01 empfängt Chupito per Bluetooth-RID, sendet über WLAN/MQTT zum VPS-Broker, ntfy-Brücke pusst auf Hermanns iPhone (rid-ntfy.hoferland.eu). Reparatur 2026-11-11 dokumentiert in docs/FELDBETRIEB-VPS.md, Abschnitt 7. Feldtest Fuchshügel bestanden (2026-11-13, s. docs/TESTPROTOKOLL.md). Nächste Schritte: Erkennung Chupito in der Luft, dann RF-Frontend v0 (SX1280, siehe BESTELLUNG.md).
 **Blockade:** -
-**Zuletzt angefasst:** 2026-11-12 – Hometest bestanden: Chupito→RX→WLAN→VPS→ntfy live; Mavic ohne RID bewusst nicht erkannt (Grenze s. u.); E280 bestellt
+**Zuletzt angefasst:** 2026-11-13 – Feldtest Modellflugplatz Fuchshügel bestanden: Chupito im Feld erkannt, automatisch mit iPhone-Hotspot verbunden, ntfy-Meldung angekommen. Nächste Aktion: Erkennung wenn Chupito in der Luft ist.
 
 ## Wozu existiert das?
 

@@ -29,3 +29,15 @@ constexpr int WIFI_NETWORKS =
 #define TABLE_EXPIRY_MS (60 * 1000)   // Eintrag gilt als verschwunden
 #define HEARTBEAT_INTERVAL_MS (30 * 1000)
 #define SCAN_REPORT_INTERVAL_MS (10 * 1000) // serieller Status, wenn Ruhe ist
+
+// ---- RF-Frontend v0 (E280-2G4T12S, RSSI-Modus) ----
+#define RF_ENABLE 1
+#define RF_PIN_M0 15              // M0 -> 3V3-Pegel (Modus 101)
+#define RF_PIN_M1 16              // M1 -> GND-Pegel
+#define RF_PIN_M2 7               // M2 -> 3V3-Pegel
+#define RF_PIN_UART_RX 18         // ESP RX <- Modul TXD
+#define RF_PIN_UART_TX 17         // ESP TX -> Modul RXD
+#define RF_SPIKE_DBM -60          // Treberschwelle (Floor ~ -105…-110)
+#define RF_WINDOW_MS 10000        // Trefferfenster
+#define RF_HITS_MIN 2             // davon >= in Fenster => rf-Event
+#define RF_HOLD_MS 30000          // Event zu, wenn so lange kein Treffer
