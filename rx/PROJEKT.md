@@ -54,6 +54,14 @@ nicht ein Fehler in der jetzigen Erkennungslogik.
 ## Offene Enden
 
 - [x] E1: ESP32-Typ im Regal geklärt – gemessen 2026-11-10: ESP32-S3 rev v0.2, 8 MB PSRAM, BT5 LE (Pfad B)
+- [ ] Routen-Speicherung + Kartenansicht (Dashboard): Recorder + Export gebaut
+      (2026-12-05, `tools/vps_sqlite_recorder.py` -> SQLite, `tools/export_map.py`
+      -> KML/GeoJSON/CSV, lokal getestet). Fehlte noch: Deployment auf VPS +
+      systemd-Dienst, dann Live-Karte via Dashboard (E3).
+      Achtung Kommunikation: RX meldet bislang nur „Drohne erkannt“ per
+      ntfy; die in Blogbeiträgen gezeigten Routen-Screenshots stammen aus der kostenlosen
+      Drone-Scanner-App (Dronetag). Nie als eigene Aufzeichnung darstellen –
+      Formulierung in beiden Blogposts am 05.12. korrigiert.
 - [ ] E3: Dashboard-Stack wählen (Empfehlung Python)
 - [ ] MQTT-Broker-Topic-Design (`rid/<empfaenger>` auf dem HomeLab)
 - [ ] Nach go: Portieren aus dem Startup-Trichter in dieses Repo ist erledigt – dieses hier ist fortan der Produktordner
