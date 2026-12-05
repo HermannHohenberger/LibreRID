@@ -47,6 +47,7 @@ nicht ein Fehler in der jetzigen Erkennungslogik.
 
 ## Wieder rein kommen
 
+0. Test-Roadmap mit allen anstehenden Tests: `docs/TESTROADMAP.md`
 1. `docs/KONZEPTION.md` lesen (Entscheidungspunkte E1–E3 oben)
 2. TX als Testsender: `../tx/` (README verdrahtet Chupito)
 3. Referenz-Geiger zum Gegenprüfen: OpenDroneID `receiver-android` aufs Handy
