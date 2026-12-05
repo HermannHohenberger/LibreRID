@@ -235,3 +235,26 @@ Abo in der App: Server `rid-ntfy.hoferland.eu`, Topic = `NTFY_TOPIC` aus
 Letzter Abruf des Telefons steht im NPM-Access-Log von Proxy-Host
 `rid-ntfy.hoferland.eu`, User-Agent `ntfy/… (iOS …)`. Fehlt dort ein frischer
 `GET /<topic>/json?poll=1` nach einem Push, hat das Telefon nicht nachgeladen.
+
+## 8. Recorder + Karten-Export (live seit 2026-12-05)
+
+Zweiter Verbraucher am Broker: schreibt alle Ereignisse (seen/fix/gone/rf) nach
+SQLite, 90 Tage Retention (DSGVO; `RETENTION_DAYS` in der Compose-Umgebung).
+
+```
+librerid-recorder (Compose-Service, Image aus /opt/librerid/recorder)
+  -> /var/lib/librerid/sightings.db          (Volume /data)
+  -> /opt/librerid/export-sichten.sh [--days N] [--id X]
+     -> /var/lib/librerid/export/*.{kml,geojson,csv}
+```
+
+- KML -> Google My Maps / Google Earth; GeoJSON -> QGIS/uMap/Leaflet; CSV -> My Maps-Import.
+- Nach Skript-Änderungen im Repo: Dateien nach `/opt/librerid/recorder/` holen
+  (wget von raw.githubusercontent, Repo main) und
+  `cd /opt/librerid && docker compose up -d --build librerid-recorder`.
+- TestPub (synthetische Sichtung) funktioniert NUR mit TLS CERT_NONE aus dem
+  Recorder-Image (mosquitto_pub scheitert an chain.pem/hostname, s. 8b-Dialog):
+  `docker run -i --rm --network host -v /opt/librerid/mosquitto:/m:ro
+  librerid-librerid-recorder python3 -` mit paho + `tls_set(cert_reqs=ssl.CERT_NONE)`.
+- Compose-Service `librerid-recorder` nutzt env_file bridge.env (MQTT-Creds) +
+  `DB=/data/sightings.db`.

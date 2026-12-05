@@ -54,10 +54,12 @@ nicht ein Fehler in der jetzigen Erkennungslogik.
 ## Offene Enden
 
 - [x] E1: ESP32-Typ im Regal geklärt – gemessen 2026-11-10: ESP32-S3 rev v0.2, 8 MB PSRAM, BT5 LE (Pfad B)
-- [ ] Routen-Speicherung + Kartenansicht (Dashboard): Recorder + Export gebaut
-      (2026-12-05, `tools/vps_sqlite_recorder.py` -> SQLite, `tools/export_map.py`
-      -> KML/GeoJSON/CSV, lokal getestet). Fehlte noch: Deployment auf VPS +
-      systemd-Dienst, dann Live-Karte via Dashboard (E3).
+- [ ] Routen-Speicherung + Kartenansicht (Dashboard): Recorder + Export **live auf
+      dem VPS** (2026-12-05, Service `librerid-recorder`, SQLite mit 90 Tagen
+      Retention, `export-sichten.sh` -> KML/GeoJSON/CSV, End-to-End getestet).
+      Betrieb + Neubaubefehle: `docs/FELDBETRIEB-VPS.md` Abschnitt 8.
+      Offen: Live-Dashboard (E3) und eigenständige Kartenansicht;
+      erste echte Daten kommen mit dem nächsten Feldflug.
       Achtung Kommunikation: RX meldet bislang nur „Drohne erkannt“ per
       ntfy; die in Blogbeiträgen gezeigten Routen-Screenshots stammen aus der kostenlosen
       Drone-Scanner-App (Dronetag). Nie als eigene Aufzeichnung darstellen –
