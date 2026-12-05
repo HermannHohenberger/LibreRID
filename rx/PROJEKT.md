@@ -22,6 +22,7 @@ erwartetes Verhalten, kein Bug):
 |--------|:---:|:---:|
 | Chupito / LibreRID (BLE-RID) | ✅ erkannt + ID | ✅ als Energie |
 | ELRS-Drohne (RC-Signal, kein RID) | ❌ | ✅ als Energie, ohne ID |
+| Crossfire-Drohne (868 MHz, kein RID) | ❌ | ❌ – anderes Band (v1-Kandidat Sub-GHz-Frontend) |
 | DJI Mavic ohne RID | ❌ | ✅ als Energie, ohne ID |
 | DJI mit EU-RID per BLE (z. B. Mini-Serie) | ✅ | — |
 | DJI-RID per WiFi-Aware (Mavic-Serie) | ❌ (anderer Funkpfad) | ⚠️ allenfalls als Energie |

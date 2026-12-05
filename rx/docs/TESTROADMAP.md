@@ -17,9 +17,13 @@ eintragen (TESTPROTOKOLL.md).
 | # | Aufbau | Erwartung | Grenzfall / Ehrlichkeit |
 |---|--------|-----------|--------------------------|
 | T1 | Chupito TX an, GX15 aus (am Boden) | `seen` + `fix` (Push + DB) | RF sollte ruhig bleiben; einzelne RF-Hits durch BLE möglich und kein Fehler |
-| T2 | Nur GX15 an (Copter TX aus) | `rf start`, später `rf end` | Kein `seen` – das ist die "stumme Drohne" im Miniformat |
-| T3 | Beide an (Normalbetrieb) | Beide Meldearten, unabhängig voneinander | RF kann auch vom BLE-Sender selbst getriggert werden – Zuordnung unzulässig |
+| T2 | Nur GX15 an (Copter TX aus) | **NICHTS erwartet** – Crossfire funkt 868 MHz, das 2,4-GHz-Frontend ist dafür taub | Nützlicher Negativtest: belegt die echte Bandlücke v0 |
+| T3 | Beide an (Normalbetrieb) | `seen`/`fix` garantiert; RF allenfalls durch BLE-Selbststrahlung | Kein RF durch Crossfire – Zuordnung ohnehin unzulässig |
 | T4 | Alles aus | Keine neuen Meldungen; `rf end` falls noch offen | Grundrauschen-Check: RF darf nicht dauerhaft anschlagen |
+
+**Wissensstand 2026-12-05:** GX15 + Chupito = TBS Crossfire auf **868 MHz**.
+Das RF-Frontend v0 (E280-2G4T12S) misst nur 2,4 GHz. Die eigene Fernsteuerung
+ist für v0 also blind – bewusst so dokumentiert, nicht als Bug.
 
 ## Phase 2 – Feldflug mit Datenernte (Feldtag, inkl. Foto-Session)
 
@@ -37,6 +41,9 @@ eintragen (TESTPROTOKOLL.md).
       (Speicherbegrenzung läuft, Zweck = eigene Liegenschaft/interessierte Öffentlichkeit)
 - [ ] T10: Mavic ohne RID -> bewusst KEIN seen, idealerweise `rf` (Nicht-Kenner-Szenario dokumentieren)
 - [ ] T11: Reichweiten-Vergleich BLE vs. RF-Frontend (wer schlägt weiter an?)
+- [ ] T13: **868-MHz-Frontend** (Sub-GHz, z. B. SX1276/RFM868 als RSSI-Stufe):
+      Crossfire ist in der FPV-Langszene verbreitet – ohne Sub-GHz bleibt die
+      "unfreundliche" Halfte der Anlagen unsichtbar. Kandidat fur v1-Hardware.
 - [ ] T12: Funkloch-Verhalten: RX ohne Hotspot -> Zwischenspeichern? (heute: Meldungen fallen weg)
 
 ## Phase 4 – Produktisierung RX (nach Datenernte, Entscheidung E3)
@@ -48,6 +55,8 @@ eintragen (TESTPROTOKOLL.md).
 ## Offene Fragen an die Feldpraxis
 
 1. Wie hoch ist die RF-Trefferrate bei echtem Flugbetrieb (ELRS-Hopping vs. Einkanal-RSSI)?
+   Achtung: eigene Anlage ist Crossfire/868 -> fur RF-Treffer brauchte ein Testflug
+   einen ELRS-Copter (2,4 GHz) als Besucher.
 2. Liefert der fix-Strom aus der Luft genug Punkte für lesbare Tracks oder braucht
    `FIX_PUSH_S`/`FIX_MOVE_M` für Recording (statt Push) eine eigene, engere Spur?
 3. Batterielaufzeit RX am Feldtag ohne Strom?
