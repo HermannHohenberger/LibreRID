@@ -44,6 +44,10 @@ ist für v0 also blind – bewusst so dokumentiert, nicht als Bug.
 - [ ] T13: **868-MHz-Frontend** (Sub-GHz, z. B. SX1276/RFM868 als RSSI-Stufe):
       Crossfire ist in der FPV-Langszene verbreitet – ohne Sub-GHz bleibt die
       "unfreundliche" Halfte der Anlagen unsichtbar. Kandidat fur v1-Hardware.
+      **Hochgestuft 2026-12-05:** nicht nur v1-Feature, sondern Schlusselstein des
+      Pocket-Frühwarn-Gedankens (Sensor extern + Handy als Anzeige) –
+      Begründung + Marktumfeld: Startup `docs/IDEEN-LANGE-LISTE.md`,
+      Eintrag "Cherson-Test".
 - [ ] T12: Funkloch-Verhalten: RX ohne Hotspot -> Zwischenspeichern? (heute: Meldungen fallen weg)
 
 ## Phase 4 – Produktisierung RX (nach Datenernte, Entscheidung E3)
