@@ -116,10 +116,10 @@ ist Teil des Produkts.
 | Baustein | Zweck | Auswahl | Preis ca. |
 |---|---|---|---|
 | ESP32-S3 (IST) | RID-Decoder, Logik, WLAN/MQTT | vorhanden | 0 € |
-| **ESP32-LoRa-V4-Board (863–928 MHz, ESP32-S3+SX1262)** | M2-Bank-Test T13: Sensorstufe mit OLED+RP-SMA, tritt Events per UART an den bestehenden RX ab; Antennenbuchse = M8 gratis; kein Löten. **Revision V4.3 vom Händler bestätigen lassen (V4.2 hatte RF-/Power-Designfehler, vom Markt genommen).** Beiliegende Antenne schwach -> für Bank-Test ok, Reichweite kommt über M8-Antennen | diymore Amazon.de 29,98 € (4,5★, Hermanns Shop-Erfahrung positiv) | 30 € |
+| **ESP32-LoRa-V4-Board (ESP32-S3+SX1262, 868/915 vereinheitlicht)** | M2-Bank-Test T13: Sensorstufe mit OLED+RP-SMA, Events per UART an den bestehenden RX; Antennenbuchse = M8 gratis; kein Löten. Revision: Heltec-aktueller Stand ist V4.3.1, 868/915-Hardware vereinheitlicht (Hersteller-FAQ). Kaufstrategie: Heltec direkt/EU-Händler (hexaspot.com) ODER Amazon + Silkscreen-Prüfung V4.3, ggf. Rücksendung. Beiliegende Antenne schwach -> Reichweite später über M8-Antennen | diymore Amazon.de 29,98 €; Alternative heltec.org/hexaspot | 30 € |
 | *Später (v1-PCB):* **EBYTE E22-900M22S** (SX1262) | M2-Integration auf eigener Platine (Modul ~3 € AliExpress); Adapterplatine braucht es NIE: Modul kommt direkt aufs PCB. Ticfox-Universaladapter passen NICHT (Modul = 22 Stempelkontakt-Pads ringsum, nicht 12-polig 3-reihig) | Datenblatt-geprüft 06.12. | ~3 € |
 | IPEX-Antenne 868 MHz | M2-Modul hat U.FL | — | 3 € |
-| **Kimpok RX5808A** | M3: 5,8 GHz 4900–6060 MHz; **analoger RSSI-Ausgang 0–3,3 V direkt an ESP32-ADC**, Kanalscan per SPI (rx5808-pro-Diversity-Bibliothek bewährt) | −90 dBm typ. | 15–20 € (megadron.pl/Amazon) |
+| **RX5808-Modul 28×23 mm (Standard!) mit RSSI-Pin** | M3: 5,8 GHz; das Standardmodul hat einen **analogen RSSI-Ausgang 0–3,3 V direkt an ESP32-ADC** (Rotorama-Datenblatt), Kanalscan per SPI (rx5808-pro-Diversity-Bibliothek bewährt). Kauf: Amazon.de (~10–15 €); Bedingung: volle Stiftleiste muss im Produktfoto erkennbar sein. Kimpok RX5808A als Fallback nur noch via AliExpress (megadron liefert nicht nach DE). −90 dBm typ. | Amazon.de | 10–15 € |
 | 5,8-GHz-Dipol U.FL/SMA | M3-Antenne | — | 5 € |
 | Piezo, LEDs, LiPo, USB-C | M4–M7 | — | 10–15 € |
 
