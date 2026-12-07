@@ -52,9 +52,10 @@ ist für v0 also blind – bewusst so dokumentiert, nicht als Bug.
       Downlink-Alarm (Pflichtenheft M3), Reichweitenprofil mit eigenem Sender.
 - [ ] T15: **False-Positive-Kartographie** nach T13/T14: Rauschprofile an
       3 Orten (Zimmer / Balkon / Feld) als Basis fur Auto-Schwellwerte (M4).
-- [ ] T16: **Meshtastic-Brucke** (M10): RX-Event per USB-Serial als
-      Kurztext an eigene Meshtastic-Node funken; Flooding/Reichweite
-      im Mesh beobachten. Datenschutz: nur Pseudonym + grobe Lage.
+- [ ] T16: **Meshtastic-Meldung** (M10): RX-Event per LoRa auf den
+      privaten Kanal funken (Flugplatz-Paket-Pipeline als Blaupause),
+      Empfang ueber HL02 -> docker01 -> ntfy pruefen. Datenschutz:
+      nur Pseudonym + grobe Lage.
 - [ ] T12: Funkloch-Verhalten: RX ohne Hotspot -> Zwischenspeichern? (heute: Meldungen fallen weg)
 
 ## Phase 4 – Produktisierung RX (nach Datenernte, Entscheidung E3)

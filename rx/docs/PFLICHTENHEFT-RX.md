@@ -82,13 +82,15 @@ Steuerung im Umkreis = fremde Drohne).
   Datenschutz-Regel: weitergegeben werden nur Pseudonym + Zeit +
   RSSI/ungefähre Position, NIE Identitäten von Piloten; Retention
   wie auf dem VPS (90 d, Zweckbindung).
-- M10: **Mesh-Knoten (Meshtastic-Bruecke)**: Der RX kann als
-  Meshtastic-Knoten im 868-LMU-Mitmachnetz mitmachen und
-  Sighting-Alarme (kurze Texte, z. B. „RID aktiv NNO ~500 m") ueber
-  das Mesh an Peers funken und Fremd-Ereignisse durchleiten.
-  Umsetzung als USB-/Serial-Adapter an vorhandene Meshtastic-Node
-  (deren Stack macht Flooding/TTL/Verschluesselung), NICHT als
-  eigener LoRa-Mesh-Stack. Vorbedingung M6-Log + freie UART.
+- M10: **Mesh-Knoten (Meshtastic-Betrieb)**: Der RX wird Absender im
+  vorhandenen „Meshtastic Hofer Land"-Netz (Projekt
+  `~/CLI-Projekte/Meshtastic`): HL01 = ThinkNode M6 Solar-Aussen,
+  HL02 = Heltec V4.3 MQTT-Gateway, Flugplatz-Sniffer = bewaehrter
+  Referenz-Absender. Zielkette wie im Anwesenheits-PRD:
+  Ereignis -> LoRa privater Kanal -> HL02 -> docker01 -> ntfy.
+  Firmware-seitig als Wiederverwendung der Flugplatz-Paket-Pipeline
+  (lora_send.c/mesh_packet.c: eigene Meshtastic-Pakete mit PSK,
+  ohne vollen Client-Stack). Vorbedingung M6-Log + freie UART/LoRa.
 
 ### W – Wunsch
 - W1: 2,4-GHz-Breitband-RSSI mit FHSS-Erkennung (ELRS-Hopping-Muster
@@ -140,7 +142,7 @@ ist Teil des Produkts.
 | Baustein | Zweck | Auswahl | Preis ca. |
 |---|---|---|---|
 | ESP32-S3 (IST) | RID-Decoder, Logik, WLAN/MQTT | vorhanden | 0 € |
-| **ESP32-LoRa-V4-Board (ESP32-S3+SX1262, 868/915 vereinheitlicht)** | M2-Bank-Test T13: Sensorstufe mit OLED+RP-SMA, Events per UART an den bestehenden RX; Antennenbuchse = M8 gratis; kein Löten. Revision: Heltec-aktueller Stand ist V4.3.1, 868/915-Hardware vereinheitlicht (Hersteller-FAQ). Kaufstrategie: Heltec direkt/EU-Händler (hexaspot.com) ODER Amazon + Silkscreen-Prüfung V4.3, ggf. Rücksendung. Beiliegende Antenne schwach -> Reichweite später über M8-Antennen | diymore Amazon.de 29,98 €; Alternative heltec.org/hexaspot | 30 € |
+| **ESP32-LoRa-V4-Board (ESP32-S3+SX1262, 868/915 vereinheitlicht)** | M2-Bank-Test T13: Sensorstufe mit OLED+RP-SMA, Events per UART an den bestehenden RX; Antennenbuchse = M8 gratis; kein Löten. **Vorhanden: HL02 (Heltec V4.3, laeuft als Meshtastic-MQTT-Gateway) und Flugplatz-Sniffer (V4.3) – beide im produktiven Dienst. Erst Reserve-Schublade pruefen, sonst bestellliste: diymore Amazon.de 29,98 € / hexaspot.com.** | ~30 € falls keine Reserve | 0–30 € |
 | *Später (v1-PCB):* **EBYTE E22-900M22S** (SX1262) | M2-Integration auf eigener Platine (Modul ~3 € AliExpress); Adapterplatine braucht es NIE: Modul kommt direkt aufs PCB. Ticfox-Universaladapter passen NICHT (Modul = 22 Stempelkontakt-Pads ringsum, nicht 12-polig 3-reihig) | Datenblatt-geprüft 06.12. | ~3 € |
 | IPEX-Antenne 868 MHz | M2-Modul hat U.FL | — | 3 € |
 | **RX5808A-Modul mit RSSI-Pin** | M3: 5,8 GHz; **analoger RSSI-Ausgang 0–3,3 V direkt an ESP32-ADC**, Kanalscan per SPI (rx5808-pro-Diversity-Bibliothek bewährt). Kauf: Amazon.de zeitweise ausverkauft -> **AliExpress „RX5808A" (liefert DE, ~10 €, 2–3 Wo.)**; Premium-Alternative: ImmersionRC RC832 s2 mit RSSI-Ausgang (~25 €). −90 dBm typ. | AliExpress/FPV-Händler | 10–25 € |
