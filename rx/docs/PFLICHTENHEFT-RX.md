@@ -116,7 +116,7 @@ ist Teil des Produkts.
 | Baustein | Zweck | Auswahl | Preis ca. |
 |---|---|---|---|
 | ESP32-S3 (IST) | RID-Decoder, Logik, WLAN/MQTT | vorhanden | 0 € |
-| **Heltec WiFi LoRa 32 V3 (868 MHz)** | M2-Bank-Test T13: ESP32-S3+SX1262+OLED+RP-SMA auf einem Board; tritt als 868-Sensorstufe per UART an den bestehenden RX ab; eingebauter Antennenbuchsen = M8 gratis; kein Löten | bestellbar Amazon.de ~33 € / heltec.org ~18–20 € | 18–33 € |
+| **ESP32-LoRa-V4-Board (863–928 MHz, ESP32-S3+SX1262)** | M2-Bank-Test T13: Sensorstufe mit OLED+RP-SMA, tritt Events per UART an den bestehenden RX ab; Antennenbuchse = M8 gratis; kein Löten. **Revision V4.3 vom Händler bestätigen lassen (V4.2 hatte RF-/Power-Designfehler, vom Markt genommen).** Beiliegende Antenne schwach -> für Bank-Test ok, Reichweite kommt über M8-Antennen | diymore Amazon.de 29,98 € (4,5★, Hermanns Shop-Erfahrung positiv) | 30 € |
 | *Später (v1-PCB):* **EBYTE E22-900M22S** (SX1262) | M2-Integration auf eigener Platine (Modul ~3 € AliExpress); Adapterplatine braucht es NIE: Modul kommt direkt aufs PCB. Ticfox-Universaladapter passen NICHT (Modul = 22 Stempelkontakt-Pads ringsum, nicht 12-polig 3-reihig) | Datenblatt-geprüft 06.12. | ~3 € |
 | IPEX-Antenne 868 MHz | M2-Modul hat U.FL | — | 3 € |
 | **Kimpok RX5808A** | M3: 5,8 GHz 4900–6060 MHz; **analoger RSSI-Ausgang 0–3,3 V direkt an ESP32-ADC**, Kanalscan per SPI (rx5808-pro-Diversity-Bibliothek bewährt) | −90 dBm typ. | 15–20 € (megadron.pl/Amazon) |
@@ -149,8 +149,9 @@ E22; E22-Modul direkt aufs v1-PCB).
 
 - **Entscheidung 06.12.2026:** W1 (2,4-GHz-FHSS-Erkennung) bleibt
   WUNSCH, kein Prioritäts-Experiment. M2+M3 werden beschafft.
-  T13-Aufbau: **Heltec V3 868-Referenzboard** (Adapterplatine
-  revidiert – Ticfox-Footprint unpassend, siehe §6).
+  T13-Aufbau: **ESP32-LoRa-V4-Board (868, diymore)** als Referenz-
+  Sensorstufe (Adapterplatine revidiert – Ticfox-Footprint unpassend,
+  siehe §6; V4.3-Revision beim Händler erfragen).
   M8 Antennenbuchse ergänzt (Reichweiten-Modul per Antennentausch).
 - 2,4-GHz-FHSS-Erkennung (W1) ist das physikalisch schwerste Stück;
   ggf. CC2500/CC1101-Prototyp statt ESP32-Bastelei.
