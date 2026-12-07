@@ -116,8 +116,8 @@ ist Teil des Produkts.
 | Baustein | Zweck | Auswahl | Preis ca. |
 |---|---|---|---|
 | ESP32-S3 (IST) | RID-Decoder, Logik, WLAN/MQTT | vorhanden | 0 € |
-| **EBYTE E22-900M22S** (SX1262) | M2: 868/915 MHz; **CAD** = Kanalaktivität ohne Decode; Crossfire nutzt LoRa-Modulation -> später evtl. Klassifikation | RadioLib, SPI; nur Rx reicht | 13–18 € (radiomag.de/Amazon.de) |
-| *Alt. lötfrei:* M5Stack LoRa868 v1.2 | dito, gesteckt für Bank-Test | gleicher Chip, M5-Bus | 22 € |
+| **Heltec WiFi LoRa 32 V3 (868 MHz)** | M2-Bank-Test T13: ESP32-S3+SX1262+OLED+RP-SMA auf einem Board; tritt als 868-Sensorstufe per UART an den bestehenden RX ab; eingebauter Antennenbuchsen = M8 gratis; kein Löten | bestellbar Amazon.de ~33 € / heltec.org ~18–20 € | 18–33 € |
+| *Später (v1-PCB):* **EBYTE E22-900M22S** (SX1262) | M2-Integration auf eigener Platine (Modul ~3 € AliExpress); Adapterplatine braucht es NIE: Modul kommt direkt aufs PCB. Ticfox-Universaladapter passen NICHT (Modul = 22 Stempelkontakt-Pads ringsum, nicht 12-polig 3-reihig) | Datenblatt-geprüft 06.12. | ~3 € |
 | IPEX-Antenne 868 MHz | M2-Modul hat U.FL | — | 3 € |
 | **Kimpok RX5808A** | M3: 5,8 GHz 4900–6060 MHz; **analoger RSSI-Ausgang 0–3,3 V direkt an ESP32-ADC**, Kanalscan per SPI (rx5808-pro-Diversity-Bibliothek bewährt) | −90 dBm typ. | 15–20 € (megadron.pl/Amazon) |
 | 5,8-GHz-Dipol U.FL/SMA | M3-Antenne | — | 5 € |
@@ -128,7 +128,11 @@ BOM Pocket-Gesamt: **~25–45 €** (Ziel < 50 € bleibt) + M8-Zubehör:
 Antennenbuchsen-Anforderung M8 ab Module-Bestückung mitgedacht ist).
 Bewusst NICHT: ganz billige 8-Kanal-RX5808-Klone ohne RSSI-Pad;
 E22P-Varianten mit 22–30-dBm-PA (Sendeleistung brauchen wir nicht,
-Empfang zählt). Aufbau T13: Adapterplatine (entschieden 06.12.).
+Empfang zählt). Aufbau T13: **Heltec-V3-Referenzboard** statt
+Adapterplatine (Entscheidung revidiert 06.12., nachdem der Ticfox-
+Set-Footprint als unpassend geprüft war: 3-reihige 12-Pin-Adapter
+passen nicht zum randständigen 22-Pad-Stempelkontakt-Footprint des
+E22; E22-Modul direkt aufs v1-PCB).
 
 ## 7. Roadmap-Anschluss
 
@@ -145,7 +149,8 @@ Empfang zählt). Aufbau T13: Adapterplatine (entschieden 06.12.).
 
 - **Entscheidung 06.12.2026:** W1 (2,4-GHz-FHSS-Erkennung) bleibt
   WUNSCH, kein Prioritäts-Experiment. M2+M3 werden beschafft.
-  T13-Aufbau auf **Adapterplatine** (nicht M5-Steckvariante).
+  T13-Aufbau: **Heltec V3 868-Referenzboard** (Adapterplatine
+  revidiert – Ticfox-Footprint unpassend, siehe §6).
   M8 Antennenbuchse ergänzt (Reichweiten-Modul per Antennentausch).
 - 2,4-GHz-FHSS-Erkennung (W1) ist das physikalisch schwerste Stück;
   ggf. CC2500/CC1101-Prototyp statt ESP32-Bastelei.
