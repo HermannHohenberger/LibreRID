@@ -69,6 +69,13 @@ Steuerung im Umkreis = fremde Drohne).
   wie bisher (SQLite/KML).
 - M7: Pocket-Klasse: < 250 g, Clip/Halter, USB-C-/Powerbank-Betrieb,
   Ziel ≥ 8 h Betrieb.
+- M8: **Externe Antennen anschließbar** (Reichweiten-Modul): jede
+  RF-Stufe (868 und 5,8 GHz) geführt auf Buchse im Gehäuse
+  (SMA-U.FL-Pigtail), Antennen tauschbar: Peitsche (Standard) →
+  Rundstrahl 5 dBi oder Richtung (Patch/Yagi) bei Bedarf. Kein
+  Umbau, kein Öffnen. Vorbild: Yangol 1 mit abnehmbaren SMA-
+  Antennen. Antennen selbst sind Zubehör, nicht BOM-Pflicht.
+  Synergie: W4 (Peilmodus) braucht genau diese Buchsen.
 
 ### W – Wunsch
 - W1: 2,4-GHz-Breitband-RSSI mit FHSS-Erkennung (ELRS-Hopping-Muster
@@ -116,10 +123,12 @@ ist Teil des Produkts.
 | 5,8-GHz-Dipol U.FL/SMA | M3-Antenne | — | 5 € |
 | Piezo, LEDs, LiPo, USB-C | M4–M7 | — | 10–15 € |
 
-BOM Pocket-Gesamt: **~25–45 €** (Ziel < 50 € bleibt). Bewusst NICHT:
-ganz billige 8-Kanal-RX5808-Klone ohne RSSI-Pad; E22P-Varianten mit
-22–30-dBm-PA (Sendeleistung brauchen wir nicht, Empfang zählt).
-Offen für T13-Aufbau: E22 auf Adapterplatine vs. M5-Steckvariante.
+BOM Pocket-Gesamt: **~25–45 €** (Ziel < 50 € bleibt) + M8-Zubehör:
+2x U.FL-auf-SMA-Pigtail mit Gehäuse-Durchführung (~6 €, damit die
+Antennenbuchsen-Anforderung M8 ab Module-Bestückung mitgedacht ist).
+Bewusst NICHT: ganz billige 8-Kanal-RX5808-Klone ohne RSSI-Pad;
+E22P-Varianten mit 22–30-dBm-PA (Sendeleistung brauchen wir nicht,
+Empfang zählt). Aufbau T13: Adapterplatine (entschieden 06.12.).
 
 ## 7. Roadmap-Anschluss
 
@@ -136,6 +145,8 @@ Offen für T13-Aufbau: E22 auf Adapterplatine vs. M5-Steckvariante.
 
 - **Entscheidung 06.12.2026:** W1 (2,4-GHz-FHSS-Erkennung) bleibt
   WUNSCH, kein Prioritäts-Experiment. M2+M3 werden beschafft.
+  T13-Aufbau auf **Adapterplatine** (nicht M5-Steckvariante).
+  M8 Antennenbuchse ergänzt (Reichweiten-Modul per Antennentausch).
 - 2,4-GHz-FHSS-Erkennung (W1) ist das physikalisch schwerste Stück;
   ggf. CC2500/CC1101-Prototyp statt ESP32-Bastelei.
 - CE/RED-Konformität eines DIY-Gehäuses klären, bevor "Produkt"
