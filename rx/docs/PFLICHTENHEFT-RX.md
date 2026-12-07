@@ -76,6 +76,19 @@ Steuerung im Umkreis = fremde Drohne).
   Umbau, kein Öffnen. Vorbild: Yangol 1 mit abnehmbaren SMA-
   Antennen. Antennen selbst sind Zubehör, nicht BOM-Pflicht.
   Synergie: W4 (Peilmodus) braucht genau diese Buchsen.
+- M9: **Peer-Warnung**: Sightings-Ereignisse gehen zusätzlich an
+  definierte Empfänger (Nachbarn/Peers) – über bestehende Kanäle:
+  teilbare ntfy-Abos, MQTT-Topic-Freigaben, Home-Assistant-Webhook.
+  Datenschutz-Regel: weitergegeben werden nur Pseudonym + Zeit +
+  RSSI/ungefähre Position, NIE Identitäten von Piloten; Retention
+  wie auf dem VPS (90 d, Zweckbindung).
+- M10: **Mesh-Knoten (Meshtastic-Bruecke)**: Der RX kann als
+  Meshtastic-Knoten im 868-LMU-Mitmachnetz mitmachen und
+  Sighting-Alarme (kurze Texte, z. B. „RID aktiv NNO ~500 m") ueber
+  das Mesh an Peers funken und Fremd-Ereignisse durchleiten.
+  Umsetzung als USB-/Serial-Adapter an vorhandene Meshtastic-Node
+  (deren Stack macht Flooding/TTL/Verschluesselung), NICHT als
+  eigener LoRa-Mesh-Stack. Vorbedingung M6-Log + freie UART.
 
 ### W – Wunsch
 - W1: 2,4-GHz-Breitband-RSSI mit FHSS-Erkennung (ELRS-Hopping-Muster
@@ -85,8 +98,19 @@ Steuerung im Umkreis = fremde Drohne).
 - W3: Anbindung an Dashboard (E3) mit Live-Karte.
 - W4: Kompass/Peilmodus (Richtantenne Yagi manuell schwenken,
   RSSI-Ton wie RDF-Standard).
+- W5: **Behoerden-Meldeassistent**: aus einem Sighting erzeugt der RX
+  einen vorformulierten Melde-Text (Zeit, Pseudonym, Ort, RSSI) zum
+  bewussten Versand durch den Menschen (Polizei 110 NOTruf bleibt
+  Sache des Nutzers; Modellfliegerverein/Platzwart/HBC per
+  Mail-Vorlage).
+  Grundsaetzlich KEIN automatisierter Versand an Behoerden –
+  Falschalarmrisiko + rechtliche Verantwortung bleibt beim Menschen.
 
 ### K – Kann / Zurückgestellt
+- K0: **Natives LoRa-Mesh** (eigener Flooding-Stack auf SX1262 ohne
+  Meshtastic): zurueckgestellt – Meshtastic-Bruecke (M10) liefert den
+  Nutzen frueher; eigener Stack nur, wenn Abhaengigkeit zum Problem
+  wird. Duty-Cycle 868 (1 %) erlaubt ohnehin nur wenige Pakete/h.
 - K1: 1,2-/3,3-GHz-Videodetektion (für Export-/Humanitär-Szenarien,
   in DACH zivil irrelevant).
 - K2: Klassifikation per ML (Signalmuster im Basisband).
@@ -143,6 +167,9 @@ E22; E22-Modul direkt aufs v1-PCB).
 - NEU T15: False-Positive-Kartographie (M4): Protokoll an 3 Orten
   (Wohnzimmer, Balkon Stadt, freies Feld) – Basis für Auto-Lern-
   Schwellwerte.
+- NEU T16: **Meshtastic-Bruecke (Banktest, M10)**: RX-Event als
+  Kurztext per USB-Serial an Meshtastic-Node; Reichweite +
+  Flooding-Verhalten im echten Mesh testen (nur mit eigenen Nodes!).
 - Pflichtenheft nach T13/T14/T15 auf v1.0 ziehen (M/ W-Annahmen
   validiert).
 
@@ -154,6 +181,10 @@ E22; E22-Modul direkt aufs v1-PCB).
   Sensorstufe (Adapterplatine revidiert – Ticfox-Footprint unpassend,
   siehe §6; V4.3-Revision beim Händler erfragen).
   M8 Antennenbuchse ergänzt (Reichweiten-Modul per Antennentausch).
+- **Entscheidung 06.12.2026 (Abend):** Peermeldung + Mesh-Knoten
+  werden Anforderungen (M9/M10, Behoerden-Meldeassistent W5).
+  Architektur: Meshtastic-BRUECKE statt eigener LoRa-Mesh-Stack
+  (K0) – wiederverwendbarer Stack, Community-Mesh, Verschluesselung gratis.
 - 2,4-GHz-FHSS-Erkennung (W1) ist das physikalisch schwerste Stück;
   ggf. CC2500/CC1101-Prototyp statt ESP32-Bastelei.
 - CE/RED-Konformität eines DIY-Gehäuses klären, bevor "Produkt"
