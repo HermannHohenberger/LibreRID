@@ -104,18 +104,22 @@ Kein Gerät der Pocket-Klasse "sieht 20 km" – das ist Stationsklasse
 (Eclipse) mit großen Antennen und Peilanzeige. Erwartungsmanagement
 ist Teil des Produkts.
 
-## 6. Hardware-Auswahl-Vorschlag (zur Diskussion)
+## 6. Hardware-Auswahl (konkretisiert 06.12.2026, Einkaufsliste)
 
-| Baustein | Zweck | Kosten ca. |
-|---|---|---|
-| ESP32-S3 (IST) | RID-Decoder, Logik, WLAN/MQTT | 4 € |
-| RFM868/SX1276 (T13) | Sub-GHz RSSI 868/915 | 5 € |
-| RX5808-Klon o.ä. | 5,8-GHz-RSSI + Kanalscan | 15 € |
-| Kleinkram (Piezo, LEDs, LiPo, USB-C) | M4–M7 | 10–15 € |
+| Baustein | Zweck | Auswahl | Preis ca. |
+|---|---|---|---|
+| ESP32-S3 (IST) | RID-Decoder, Logik, WLAN/MQTT | vorhanden | 0 € |
+| **EBYTE E22-900M22S** (SX1262) | M2: 868/915 MHz; **CAD** = Kanalaktivität ohne Decode; Crossfire nutzt LoRa-Modulation -> später evtl. Klassifikation | RadioLib, SPI; nur Rx reicht | 13–18 € (radiomag.de/Amazon.de) |
+| *Alt. lötfrei:* M5Stack LoRa868 v1.2 | dito, gesteckt für Bank-Test | gleicher Chip, M5-Bus | 22 € |
+| IPEX-Antenne 868 MHz | M2-Modul hat U.FL | — | 3 € |
+| **Kimpok RX5808A** | M3: 5,8 GHz 4900–6060 MHz; **analoger RSSI-Ausgang 0–3,3 V direkt an ESP32-ADC**, Kanalscan per SPI (rx5808-pro-Diversity-Bibliothek bewährt) | −90 dBm typ. | 15–20 € (megadron.pl/Amazon) |
+| 5,8-GHz-Dipol U.FL/SMA | M3-Antenne | — | 5 € |
+| Piezo, LEDs, LiPo, USB-C | M4–M7 | — | 10–15 € |
 
-Ziel BOM Pocket-Gesamt < 50 € – bleibt unter Yangol-1-Klasse preislich,
-und liefert zusätzlich RID-Decode + Vernetzung (die REB-Geräte stehen
-lokal isoliert da).
+BOM Pocket-Gesamt: **~25–45 €** (Ziel < 50 € bleibt). Bewusst NICHT:
+ganz billige 8-Kanal-RX5808-Klone ohne RSSI-Pad; E22P-Varianten mit
+22–30-dBm-PA (Sendeleistung brauchen wir nicht, Empfang zählt).
+Offen für T13-Aufbau: E22 auf Adapterplatine vs. M5-Steckvariante.
 
 ## 7. Roadmap-Anschluss
 
@@ -130,8 +134,10 @@ lokal isoliert da).
 
 ## 8. Offene Punkte / Risiken
 
+- **Entscheidung 06.12.2026:** W1 (2,4-GHz-FHSS-Erkennung) bleibt
+  WUNSCH, kein Prioritäts-Experiment. M2+M3 werden beschafft.
 - 2,4-GHz-FHSS-Erkennung (W1) ist das physikalisch schwerste Stück;
   ggf. CC2500/CC1101-Prototyp statt ESP32-Bastelei.
-- CESG/RED-Konformität eines DIY-Gehäuses klären, bevor "Produkt"
+- CE/RED-Konformität eines DIY-Gehäuses klären, bevor "Produkt"
   gesagt wird (Empfang ist frei – Sender-/Bastelemissionen nicht).
 - Export-Szenarien (K1) brauchen eigene Rechtsprüfung pro Land.
