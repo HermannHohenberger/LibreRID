@@ -47,7 +47,11 @@ ist für v0 also blind – bewusst so dokumentiert, nicht als Bug.
       **Hochgestuft 2026-12-05:** nicht nur v1-Feature, sondern Schlusselstein des
       Pocket-Frühwarn-Gedankens (Sensor extern + Handy als Anzeige) –
       Begründung + Marktumfeld: Startup `docs/IDEEN-LANGE-LISTE.md`,
-      Eintrag "Cherson-Test".
+      Eintrag "Cherson-Test". Anforderungen: `docs/PFLICHTENHEFT-RX.md`.
+- [ ] T14: **5,8-GHz-RSSI-Bank** (RX5808-Klon, Kanalscan + RSSI): Video-
+      Downlink-Alarm (Pflichtenheft M3), Reichweitenprofil mit eigenem Sender.
+- [ ] T15: **False-Positive-Kartographie** nach T13/T14: Rauschprofile an
+      3 Orten (Zimmer / Balkon / Feld) als Basis fur Auto-Schwellwerte (M4).
 - [ ] T12: Funkloch-Verhalten: RX ohne Hotspot -> Zwischenspeichern? (heute: Meldungen fallen weg)
 
 ## Phase 4 – Produktisierung RX (nach Datenernte, Entscheidung E3)

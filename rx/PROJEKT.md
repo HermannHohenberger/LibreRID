@@ -43,6 +43,7 @@ nicht ein Fehler in der jetzigen Erkennungslogik.
 ## Wo ist was?
 
 - Konzept v0: `docs/KONZEPTION.md` (Architektur, Hardware-Matrix, Demo-Plan, Rechtsrahmen)
+- **Pflichtenheft-Entwurf v0: `docs/PFLICHTENHEFT-RX.md`** (Pocket-Frühwarnung; Benchmark REB Guard Yangol 1; MoSCoW, Non-Goals: kein Jamming)
 - Firmware: wird `firmware/` (ESP-IDF, BLE-Scan + WiFi-Monitor + opendroneid-core-c)
 - Server/Dashboard: wird `server/` (MQTT-Ingest, SQLite, Leaflet)
 
